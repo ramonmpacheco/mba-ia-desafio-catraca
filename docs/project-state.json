@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-03T19:33:00-03:00",
+  "updatedAt": "2026-12-03T20:03:30-03:00",
   "waves": [
     { "wave": 1, "parallel": false, "features": ["F01"] },
     { "wave": 2, "parallel": false, "features": ["F02"] },
@@ -13,15 +13,15 @@
       "slug": "F01-auth-access",
       "name": "Identidade, Sessão e Controle de Acesso",
       "wave": 1,
-      "status": "pending",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F01-auth-access/reports/eval-01.md"
     },
     "F02": {
       "id": "F02",
       "slug": "F02-events-catalog",
       "name": "Gestão de Eventos e Vitrine Pública",
       "wave": 2,
-      "status": "pending",
+      "status": "in_progress",
       "latestEvaluationReport": null
     },
     "F03": {
