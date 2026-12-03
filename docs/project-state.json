@@ -1,0 +1,52 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-03T19:33:00-03:00",
+  "waves": [
+    { "wave": 1, "parallel": false, "features": ["F01"] },
+    { "wave": 2, "parallel": false, "features": ["F02"] },
+    { "wave": 3, "parallel": false, "features": ["F03"] },
+    { "wave": 4, "parallel": true, "features": ["F04", "F05"] }
+  ],
+  "features": {
+    "F01": {
+      "id": "F01",
+      "slug": "F01-auth-access",
+      "name": "Identidade, Sessão e Controle de Acesso",
+      "wave": 1,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F02": {
+      "id": "F02",
+      "slug": "F02-events-catalog",
+      "name": "Gestão de Eventos e Vitrine Pública",
+      "wave": 2,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F03": {
+      "id": "F03",
+      "slug": "F03-ticketing-engine",
+      "name": "Motor Transacional de Compras, Vitrine e Gateway Simulado",
+      "wave": 3,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F04": {
+      "id": "F04",
+      "slug": "F04-partner-api",
+      "name": "API de Parceiros",
+      "wave": 4,
+      "status": "pending",
+      "latestEvaluationReport": null
+    },
+    "F05": {
+      "id": "F05",
+      "slug": "F05-event-operations",
+      "name": "Operação do Evento: Check-in, Cancelamento e Painel",
+      "wave": 4,
+      "status": "pending",
+      "latestEvaluationReport": null
+    }
+  }
+}
