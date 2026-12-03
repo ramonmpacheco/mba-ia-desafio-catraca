@@ -1,3 +1,4 @@
+import '@fastify/cookie';
 import type { DbPool } from './db/pool.js';
 import type { AppConfig } from './config.js';
 
