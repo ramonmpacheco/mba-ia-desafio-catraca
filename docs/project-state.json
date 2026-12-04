@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T10:18:45-03:00",
+  "updatedAt": "2026-12-04T13:00:00-03:00",
   "waves": [
     { "wave": 1, "parallel": false, "features": ["F01"] },
     { "wave": 2, "parallel": false, "features": ["F02"] },
@@ -29,15 +29,15 @@
       "slug": "F03-ticketing-engine",
       "name": "Motor Transacional de Compras, Vitrine e Gateway Simulado",
       "wave": 3,
-      "status": "in_progress",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F03-ticketing-engine/reports/eval-01.md"
     },
     "F04": {
       "id": "F04",
       "slug": "F04-partner-api",
       "name": "API de Parceiros",
       "wave": 4,
-      "status": "pending",
+      "status": "in_progress",
       "latestEvaluationReport": null
     },
     "F05": {
@@ -45,7 +45,7 @@
       "slug": "F05-event-operations",
       "name": "Operação do Evento: Check-in, Cancelamento e Painel",
       "wave": 4,
-      "status": "pending",
+      "status": "in_progress",
       "latestEvaluationReport": null
     }
   }
