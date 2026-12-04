@@ -41,5 +41,26 @@ export async function runMigrations(pool: DbPool): Promise<void> {
 
     CREATE INDEX IF NOT EXISTS idx_events_organizer_id ON events(organizer_id);
     CREATE INDEX IF NOT EXISTS idx_events_status ON events(status);
+
+    CREATE TABLE IF NOT EXISTS tickets (
+      id TEXT PRIMARY KEY,
+      event_id TEXT NOT NULL REFERENCES events(id),
+      code TEXT UNIQUE NOT NULL,
+      buyer_user_id TEXT NULL REFERENCES users(id),
+      buyer_email TEXT NOT NULL,
+      channel TEXT NOT NULL CHECK (channel IN ('web', 'partner')),
+      price_paid_cents INTEGER NOT NULL CHECK (price_paid_cents > 0),
+      status TEXT NOT NULL CHECK (status IN ('pending', 'confirmed', 'declined', 'cancelled', 'refunded')),
+      checked_in BOOLEAN NOT NULL DEFAULT FALSE,
+      checked_in_at TIMESTAMPTZ NULL,
+      gateway_target_status TEXT NOT NULL CHECK (gateway_target_status IN ('confirmed', 'declined')),
+      gateway_due_at TIMESTAMPTZ NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_tickets_event_status ON tickets(event_id, status);
+    CREATE INDEX IF NOT EXISTS idx_tickets_gateway_due ON tickets(status, gateway_due_at);
+    CREATE INDEX IF NOT EXISTS idx_tickets_buyer_user ON tickets(buyer_user_id);
   `);
 }
