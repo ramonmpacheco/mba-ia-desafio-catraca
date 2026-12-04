@@ -1,6 +1,6 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-03T20:03:30-03:00",
+  "updatedAt": "2026-12-04T10:18:45-03:00",
   "waves": [
     { "wave": 1, "parallel": false, "features": ["F01"] },
     { "wave": 2, "parallel": false, "features": ["F02"] },
@@ -21,15 +21,15 @@
       "slug": "F02-events-catalog",
       "name": "Gestão de Eventos e Vitrine Pública",
       "wave": 2,
-      "status": "in_progress",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F02-events-catalog/reports/eval-01.md"
     },
     "F03": {
       "id": "F03",
       "slug": "F03-ticketing-engine",
       "name": "Motor Transacional de Compras, Vitrine e Gateway Simulado",
       "wave": 3,
-      "status": "pending",
+      "status": "in_progress",
       "latestEvaluationReport": null
     },
     "F04": {
