@@ -24,21 +24,41 @@ Este arquivo é a porta de entrada obrigatória para qualquer agente implementad
 - **PRD (Features, Provides/Consumes, Waves, Critérios Cross-Feature e Regras R01–R13):** `docs/prd.md`
 - **Estado do Projeto:** `docs/project-state.json`
 - **Features:**
-  - `F01` (`auth-access`): `docs/features/F01-auth-access/{spec.md,plan.md,contract.md,reports/}`
-  - `F02` (`events-catalog`): `docs/features/F02-events-catalog/{spec.md,plan.md,contract.md,reports/}`
-  - `F03` (`ticketing-engine`): `docs/features/F03-ticketing-engine/{spec.md,plan.md,contract.md,reports/}`
-  - `F04` (`partner-api`): `docs/features/F04-partner-api/{spec.md,plan.md,contract.md,reports/}`
-  - `F05` (`event-operations`): `docs/features/F05-event-operations/{spec.md,plan.md,contract.md,reports/}`
+  - `F01` (`auth-access`):
+    - Spec: `docs/features/F01-auth-access/spec.md`
+    - Plano: `docs/features/F01-auth-access/plan.md`
+    - Contrato: `docs/features/F01-auth-access/contract.md`
+    - Relatório de Avaliação: `docs/features/F01-auth-access/reports/eval-01.md`
+  - `F02` (`events-catalog`):
+    - Spec: `docs/features/F02-events-catalog/spec.md`
+    - Plano: `docs/features/F02-events-catalog/plan.md`
+    - Contrato: `docs/features/F02-events-catalog/contract.md`
+    - Relatório de Avaliação: `docs/features/F02-events-catalog/reports/eval-01.md`
+  - `F03` (`ticketing-engine`):
+    - Spec: `docs/features/F03-ticketing-engine/spec.md`
+    - Plano: `docs/features/F03-ticketing-engine/plan.md`
+    - Contrato: `docs/features/F03-ticketing-engine/contract.md`
+    - Relatório de Avaliação: `docs/features/F03-ticketing-engine/reports/eval-01.md`
+  - `F04` (`partner-api` — Wave 4 Paralela, [PR #1](https://github.com/ramonmpacheco/mba-ia-desafio-catraca/pull/1)):
+    - Spec: `docs/features/F04-partner-api/spec.md`
+    - Plano: `docs/features/F04-partner-api/plan.md`
+    - Contrato: `docs/features/F04-partner-api/contract.md`
+    - Relatório de Avaliação: `docs/features/F04-partner-api/reports/eval-01.md`
+  - `F05` (`event-operations` — Wave 4 Paralela, [PR #2](https://github.com/ramonmpacheco/mba-ia-desafio-catraca/pull/2)):
+    - Spec: `docs/features/F05-event-operations/spec.md`
+    - Plano: `docs/features/F05-event-operations/plan.md`
+    - Contrato: `docs/features/F05-event-operations/contract.md`
+    - Relatório de Avaliação: `docs/features/F05-event-operations/reports/eval-01.md`
 
 ## 4. Regras Inegociáveis do Projeto
 
-1. **Rastreabilidade ao Brief (`R01` a `R13`):** Nenhuma feature pode violar invariantes de outra feature (ex.: lotação sob concorrência `R07`, precedência exata de mensagens de check-in `R10`, imutabilidade pós-cancelamento contra resposta tardia do gateway `R11`, receita histórica por compra `R03`/`R12`, isolamento total entre organizadores `R13` e contrato fixo de parceiros).
+1. **Rastreabilidade ao Brief (`R01` a `R13`):** Nenhuma feature pode violar invariantes de outra feature (lotação sob concorrência `R07`, precedência exata de mensagens de check-in `R10`, imutabilidade pós-cancelamento contra resposta tardia do gateway `R11`, receita histórica por compra `R03`/`R12`, isolamento total entre organizadores `R13` e contrato fixo de parceiros).
 2. **Avaliação Independente (Zero Self-Evaluation Bias):**
-   - **Quem implementou NUNCA avalia.** Toda avaliação de contrato deve rodar em um agente/sessão de contexto separado e limpo.
-   - **Imutabilidade dos Relatórios:** Cada avaliação cria um arquivo novo em `docs/features/<slug>/reports/eval-XX.md`. Depois de commitado, um relatório **jamais** pode ser editado ou reescrito (`git log -- <relatorio>` deve exibir um único commit). Se houver falha, corrige-se o código e gera-se `eval-(XX+1).md`.
+   - **Quem implementou NUNCA avalia.** Toda avaliação de contrato roda em subagente dedicado com contexto separado e limpo.
+   - **Imutabilidade dos Relatórios:** Cada avaliação cria um arquivo novo em `docs/features/<slug>/reports/eval-XX.md`. Depois de commitado, um relatório **jamais** é editado ou reescrito (`git log -- <relatorio>` exibe exatamente um único commit). Se houver falha, corrige-se o código e gera-se `eval-(XX+1).md`.
 3. **Isolamento Modular (Waves e Worktrees):**
    - Módulos ficam em `src/features/{auth,events,ticketing,partner-api,operations}`.
-   - Na Wave 4 paralela (`F04` e `F05`), cada agente trabalha exclusivamente em seu worktree/branch e integra via Pull Request na `main` sem squash destrutivo que apague os commits paralelos ou reescreva relatórios já commitados.
+   - Na Wave 4 paralela (`F04` e `F05`), cada agente trabalhou exclusivamente em seu git worktree/branch e integrou via Pull Request na `main` com merge commit (`--merge`), preservando integralmente os hashes e timestamps paralelos.
 4. **Convenção de Commits:**
    - Mensagens curtas em inglês no formato Conventional Commits: `<type>(<scope>): <short description>` (`<= 72` caracteres, sem `Co-Authored-By`).
 5. **Política Web:**

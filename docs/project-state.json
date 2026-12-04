@@ -1,11 +1,31 @@
 {
   "project": "catraca",
-  "updatedAt": "2026-12-04T13:00:00-03:00",
+  "updatedAt": "2026-12-04T16:35:00-03:00",
   "waves": [
-    { "wave": 1, "parallel": false, "features": ["F01"] },
-    { "wave": 2, "parallel": false, "features": ["F02"] },
-    { "wave": 3, "parallel": false, "features": ["F03"] },
-    { "wave": 4, "parallel": true, "features": ["F04", "F05"] }
+    {
+      "wave": 1,
+      "parallel": false,
+      "features": ["F01"]
+    },
+    {
+      "wave": 2,
+      "parallel": false,
+      "features": ["F02"]
+    },
+    {
+      "wave": 3,
+      "parallel": false,
+      "features": ["F03"]
+    },
+    {
+      "wave": 4,
+      "parallel": true,
+      "features": ["F04", "F05"],
+      "pullRequests": [
+        "https://github.com/ramonmpacheco/mba-ia-desafio-catraca/pull/1",
+        "https://github.com/ramonmpacheco/mba-ia-desafio-catraca/pull/2"
+      ]
+    }
   ],
   "features": {
     "F01": {
@@ -37,16 +57,16 @@
       "slug": "F04-partner-api",
       "name": "API de Parceiros",
       "wave": 4,
-      "status": "in_progress",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F04-partner-api/reports/eval-01.md"
     },
     "F05": {
       "id": "F05",
       "slug": "F05-event-operations",
       "name": "Operação do Evento: Check-in, Cancelamento e Painel",
       "wave": 4,
-      "status": "in_progress",
-      "latestEvaluationReport": null
+      "status": "completed",
+      "latestEvaluationReport": "docs/features/F05-event-operations/reports/eval-01.md"
     }
   }
 }
