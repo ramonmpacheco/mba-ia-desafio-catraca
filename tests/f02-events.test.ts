@@ -548,15 +548,6 @@ describe('F02 — Gestão de Eventos e Vitrine Pública (events-catalog)', () =>
       await ticketsApp.ready();
 
       try {
-        // Create compatible tickets table as F03 will define
-        await ticketsDb.pool.query(`
-          CREATE TABLE tickets (
-            id TEXT PRIMARY KEY,
-            event_id TEXT NOT NULL REFERENCES events(id),
-            status TEXT NOT NULL CHECK (status IN ('pending', 'confirmed', 'declined', 'cancelled', 'refunded'))
-          );
-        `);
-
         const loginRes = await ticketsApp.inject({
           method: 'POST',
           url: '/login',
@@ -588,12 +579,15 @@ describe('F02 — Gestão de Eventos e Vitrine Pública (events-catalog)', () =>
         // Insert 1 pending + 1 confirmed (occupy 2 seats) and 3 non-occupying tickets (declined, cancelled, refunded)
         await ticketsDb.pool.query(
           `
-            INSERT INTO tickets (id, event_id, status) VALUES
-              ('tkt_1', $1, 'pending'),
-              ('tkt_2', $1, 'confirmed'),
-              ('tkt_3', $1, 'declined'),
-              ('tkt_4', $1, 'cancelled'),
-              ('tkt_5', $1, 'refunded')
+            INSERT INTO tickets (
+              id, event_id, code, buyer_user_id, buyer_email, channel,
+              price_paid_cents, status, gateway_target_status, gateway_due_at
+            ) VALUES
+              ('tkt_1', $1, 'F02TKT01', 'usr_part_seed', 'participante@catraca.local', 'web', 10000, 'pending', 'confirmed', NOW() + INTERVAL '1 hour'),
+              ('tkt_2', $1, 'F02TKT02', 'usr_part_seed', 'participante@catraca.local', 'web', 10000, 'confirmed', 'confirmed', NOW() + INTERVAL '1 hour'),
+              ('tkt_3', $1, 'F02TKT03', 'usr_part_seed', 'participante@catraca.local', 'web', 10000, 'declined', 'declined', NOW() + INTERVAL '1 hour'),
+              ('tkt_4', $1, 'F02TKT04', 'usr_part_seed', 'participante@catraca.local', 'web', 10000, 'cancelled', 'confirmed', NOW() + INTERVAL '1 hour'),
+              ('tkt_5', $1, 'F02TKT05', 'usr_part_seed', 'participante@catraca.local', 'web', 10000, 'refunded', 'confirmed', NOW() + INTERVAL '1 hour')
           `,
           [eventId],
         );
